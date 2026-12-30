@@ -32,3 +32,16 @@ Start the service with
 ```
 systemctl --user restart libre-pool.service
 ```
+
+# Install logging service
+Install rsyslog:
+sudo apt install rsyslog
+
+Then create /etc/rsyslog.d/50-nas.conf:
+```
+if $programname == 'libre-pool' or $programname == 'systemd'
+   or ($syslogfacility-text == 'kern' and $syslogseverity <= 4) then {
+  action(type="omfwd" target="192.168.2.204" port="514" protocol="tcp"
+         action.resumeRetryCount="-1" queue.type="LinkedList" queue.size="10000")
+}
+```

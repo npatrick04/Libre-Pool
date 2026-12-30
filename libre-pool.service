@@ -8,6 +8,7 @@ ExecStart=/home/nick/lisp/libre-pool/libre-pool
 Type=exec
 Restart=on-failure
 RestartSec=60s
+SyslogIdentifier=libre-pool
 
 [Install]
 WantedBy=default.target
